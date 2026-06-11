@@ -1,0 +1,694 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>Bíblia Versos - Mensagens para Compartilhar</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, 'Segoe UI', 'Georgia', serif;
+    background-color: #f5f0e8;
+    color: #2c3e2f;
+    transition: all 0.3s ease;
+}
+
+/* Cabeçalho */
+.app-header {
+    background: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%);
+    color: white;
+    padding: 25px 18px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.app-header h1 {
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.app-header p {
+    font-size: 0.85rem;
+    opacity: 0.95;
+    margin-top: 8px;
+}
+
+.signature {
+    font-size: 0.75rem;
+    margin-top: 12px;
+    opacity: 0.85;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Container */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+/* Abas */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: white;
+    padding: 5px;
+    border-radius: 60px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #2d6a4f;
+}
+
+.tab-btn.active {
+    background: #2d6a4f;
+    color: white;
+    box-shadow: 0 2px 8px rgba(45,106,79,0.3);
+}
+
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Painel de personalização */
+.custom-panel {
+    background: white;
+    border-radius: 25px;
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.custom-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.custom-row:last-child {
+    margin-bottom: 0;
+}
+
+.custom-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f0e8;
+    padding: 8px 14px;
+    border-radius: 40px;
+    min-width: 150px;
+}
+
+.custom-item label {
+    font-weight: 600;
+    color: #2d6a4f;
+    font-size: 0.85rem;
+}
+
+.custom-item select, 
+.custom-item input {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.custom-item input[type="range"] {
+    cursor: pointer;
+}
+
+#fontSizeValue {
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Busca */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 50px;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 1rem;
+}
+
+.search-box button {
+    padding: 14px 24px;
+    border-radius: 50px;
+    border: none;
+    background: #2d6a4f;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.search-box button:active {
+    transform: scale(0.96);
+}
+
+/* Temas */
+.themes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.theme-tag {
+    background: white;
+    border: 1px solid #c8e6c9;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2d6a4f;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.theme-tag:active {
+    transform: scale(0.95);
+    background: #2d6a4f;
+    color: white;
+}
+
+.theme-tag.active {
+    background: #2d6a4f;
+    color: white;
+    border-color: #2d6a4f;
+}
+
+/* Card do versículo */
+.verse-card {
+    background: white;
+    border-radius: 30px;
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-left: 6px solid #2d6a4f;
+}
+
+.verse-ref {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2d6a4f;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.verse-text {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #2c3e2f;
+    margin-bottom: 15px;
+    transition: font-size 0.1s;
+}
+
+.verse-theme {
+    display: inline-block;
+    background: #e8f5e9;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #2d6a4f;
+}
+
+/* Botões de ação */
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.action-btn.primary {
+    background: #2d6a4f;
+    color: white;
+}
+
+.action-btn.secondary {
+    background: #e8f5e9;
+    color: #2d6a4f;
+    border: 1px solid #c8e6c9;
+}
+
+.action-btn:active {
+    transform: scale(0.97);
+}
+
+/* Botões de compartilhar */
+.share-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.share-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.share-btn.whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+.share-btn.instagram {
+    background: linear-gradient(45deg, #f09433, #d62976, #962fbf);
+    color: white;
+}
+
+.share-btn:active {
+    transform: scale(0.96);
+}
+
+footer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #888;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+@media (max-width: 550px) {
+    .custom-row {
+        flex-direction: column;
+    }
+    .verse-text {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+    <h1>📖 Versos da Bíblia ✨</h1>
+    <p>Mensagens de fé para compartilhar</p>
+    <div class="signature">✨ Desenvolvido com amor por Diná Damasceno ✨</div>
+</div>
+
+<div class="container">
+    <!-- Personalização -->
+    <div class="custom-panel">
+        <div class="custom-row">
+            <div class="custom-item">
+                <label>🎨 Cor:</label>
+                <select id="themeColorSelect">
+                    <option value="verde">Verde</option>
+                    <option value="rosa">Rosa</option>
+                    <option value="azul">Azul</option>
+                    <option value="roxo">Roxo</option>
+                    <option value="laranja">Laranja</option>
+                </select>
+            </div>
+            <div class="custom-item">
+                <label>✍️ Fonte:</label>
+                <select id="fontSelect">
+                    <option value="padrao">Padrão</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="arial">Arial</option>
+                    <option value="times">Times</option>
+                </select>
+            </div>
+            <div class="custom-item">
+                <label>🔤 Tamanho:</label>
+                <input type="range" id="sizeSlider" min="16" max="34" value="20" step="1">
+                <span id="sizeValue">20px</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Abas -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="search">🔍 Pesquisar</button>
+        <button class="tab-btn" data-tab="themes">📚 Por Tema</button>
+    </div>
+
+    <!-- Aba de Pesquisa -->
+    <div class="tab-pane active" id="tab-search">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Digite uma palavra: amor, paz, fé, esperança...">
+            <button id="searchBtn">Buscar</button>
+        </div>
+        <div id="searchResult"></div>
+        <button class="action-btn secondary" id="newSearchBtn">🔄 Nova Pesquisa</button>
+    </div>
+
+    <!-- Aba de Temas -->
+    <div class="tab-pane" id="tab-themes">
+        <div class="themes-grid" id="themesGrid"></div>
+        <div id="themeResult"></div>
+        <button class="action-btn secondary" id="newThemeMsgBtn">✨ Nova Mensagem deste Tema</button>
+    </div>
+
+    <!-- Container do versículo atual -->
+    <div id="verseDisplay"></div>
+
+    <!-- Botões de compartilhar -->
+    <div class="share-buttons">
+        <button class="share-btn whatsapp" id="shareWhatsapp">💬 WhatsApp</button>
+        <button class="share-btn instagram" id="shareInstagram">📸 Instagram</button>
+    </div>
+
+    <footer>📜 Compartilhe mensagens de fé e esperança</footer>
+</div>
+
+<script>
+// ======================= BANCO DE VERSÍCULOS =======================
+const VERSICULOS = [
+    { texto: "O amor é paciente, é benigno; o amor não inveja, não se vangloria, não se orgulha.", ref: "1 Coríntios 13:4", tema: "Amor" },
+    { texto: "Deixo-vos a paz, a minha paz vos dou; não vo-la dou como o mundo a dá.", ref: "João 14:27", tema: "Paz" },
+    { texto: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito.", ref: "João 3:16", tema: "Salvação" },
+    { texto: "Vós sois a luz do mundo; não se pode esconder uma cidade edificada sobre um monte.", ref: "Mateus 5:14", tema: "Luz" },
+    { texto: "Perdoai-vos mutuamente, assim como o Senhor vos perdoou.", ref: "Colossenses 3:13", tema: "Perdão" },
+    { texto: "Sê fiel até à morte, e dar-te-ei a coroa da vida.", ref: "Apocalipse 2:10", tema: "Fidelidade" },
+    { texto: "Porque eu bem sei os pensamentos que penso de vós, diz o Senhor, pensamentos de paz.", ref: "Jeremias 29:11", tema: "Esperança" },
+    { texto: "Esforça-te e tem bom ânimo, porque o Senhor teu Deus é contigo.", ref: "Josué 1:9", tema: "Coragem" },
+    { texto: "Em tudo dai graças, porque esta é a vontade de Deus.", ref: "1 Tessalonicenses 5:18", tema: "Gratidão" },
+    { texto: "Deus resiste aos soberbos, mas dá graça aos humildes.", ref: "Tiago 4:6", tema: "Humildade" },
+    { texto: "A alegria do Senhor é a vossa força.", ref: "Neemias 8:10", tema: "Alegria" },
+    { texto: "Tudo posso naquele que me fortalece.", ref: "Filipenses 4:13", tema: "Força" },
+    { texto: "Bem-aventurados os pacificadores, porque serão chamados filhos de Deus.", ref: "Mateus 5:9", tema: "Paz" },
+    { texto: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.", ref: "Provérbios 3:5", tema: "Fé" },
+    { texto: "O Senhor é o meu pastor; nada me faltará.", ref: "Salmos 23:1", tema: "Confiança" },
+    { texto: "Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.", ref: "Salmos 91:1", tema: "Proteção" },
+    { texto: "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus.", ref: "Isaías 41:10", tema: "Coragem" },
+    { texto: "O amor seja sem hipocrisia. Abomine o mal e apegue-se ao bem.", ref: "Romanos 12:9", tema: "Amor" },
+    { texto: "A paz de Deus, que excede todo o entendimento, guardará os vossos corações.", ref: "Filipenses 4:7", tema: "Paz" },
+    { texto: "Se o meu povo se humilhar, e orar, e buscar a minha face, eu ouvirei dos céus.", ref: "2 Crônicas 7:14", tema: "Perdão" }
+];
+
+// Temas únicos
+const TEMAS = [...new Set(VERSICULOS.map(v => v.tema))].sort();
+
+// Variáveis
+let versiculoAtual = null;
+let temaAtual = "Amor";
+let ultimoIndice = -1;
+
+// Elementos DOM
+const themeColorSelect = document.getElementById("themeColorSelect");
+const fontSelect = document.getElementById("fontSelect");
+const sizeSlider = document.getElementById("sizeSlider");
+const sizeValue = document.getElementById("sizeValue");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const newSearchBtn = document.getElementById("newSearchBtn");
+const themesGrid = document.getElementById("themesGrid");
+const newThemeMsgBtn = document.getElementById("newThemeMsgBtn");
+const verseDisplay = document.getElementById("verseDisplay");
+const shareWhatsapp = document.getElementById("shareWhatsapp");
+const shareInstagram = document.getElementById("shareInstagram");
+
+// Abas
+const tabBtns = document.querySelectorAll(".tab-btn");
+const tabPanes = document.querySelectorAll(".tab-pane");
+
+// ========== FUNÇÕES DE PERSONALIZAÇÃO ==========
+function aplicarCor(cor) {
+    const cores = {
+        verde: { start: "#2d6a4f", end: "#40916c", bg: "#f0f7f0" },
+        rosa: { start: "#d96aa7", end: "#e89bc8", bg: "#fef0f6" },
+        azul: { start: "#3b82f6", end: "#60a5fa", bg: "#eef4ff" },
+        roxo: { start: "#8b5cf6", end: "#a78bfa", bg: "#f3e8ff" },
+        laranja: { start: "#ea580c", end: "#f97316", bg: "#fff7ed" }
+    };
+    const selected = cores[cor] || cores.verde;
+    document.querySelector(".app-header").style.background = `linear-gradient(135deg, ${selected.start} 0%, ${selected.end} 100%)`;
+    document.body.style.backgroundColor = selected.bg;
+    localStorage.setItem("corSalva", cor);
+}
+
+function aplicarFonte(fonte) {
+    const fontes = {
+        padrao: "-apple-system, 'Segoe UI', Arial, sans-serif",
+        georgia: "Georgia, 'Times New Roman', serif",
+        arial: "Arial, Helvetica, sans-serif",
+        times: "'Times New Roman', Times, serif"
+    };
+    document.body.style.fontFamily = fontes[fonte] || fontes.padrao;
+    localStorage.setItem("fonteSalva", fonte);
+}
+
+function aplicarTamanho() {
+    const tamanho = sizeSlider.value;
+    sizeValue.innerText = tamanho + "px";
+    const verseTexts = document.querySelectorAll(".verse-text");
+    verseTexts.forEach(el => {
+        if (el) el.style.fontSize = tamanho + "px";
+    });
+    localStorage.setItem("tamanhoSalvo", tamanho);
+}
+
+// ========== FUNÇÕES DE EXIBIÇÃO ==========
+function exibirVersiculo(versiculo) {
+    if (!versiculo) return;
+    versiculoAtual = versiculo;
+    const tamanho = sizeSlider.value;
+    verseDisplay.innerHTML = `
+        <div class="verse-card">
+            <div class="verse-ref">${versiculo.ref}</div>
+            <div class="verse-text" style="font-size: ${tamanho}px">“${versiculo.texto}”</div>
+            <div class="verse-theme">🌸 ${versiculo.tema}</div>
+        </div>
+    `;
+}
+
+function buscarPorPalavra(palavra) {
+    const resultados = VERSICULOS.filter(v => 
+        v.texto.toLowerCase().includes(palavra.toLowerCase()) || 
+        v.tema.toLowerCase().includes(palavra.toLowerCase())
+    );
+    if (resultados.length > 0) {
+        const aleatorio = resultados[Math.floor(Math.random() * resultados.length)];
+        exibirVersiculo(aleatorio);
+        return aleatorio;
+    } else {
+        verseDisplay.innerHTML = `
+            <div class="verse-card">
+                <div class="verse-ref">Nenhum resultado</div>
+                <div class="verse-text">Nenhum versículo encontrado com "${palavra}". Tente outra palavra como: amor, paz, fé, esperança.</div>
+            </div>
+        `;
+        return null;
+    }
+}
+
+function buscarPorTema(tema) {
+    const resultados = VERSICULOS.filter(v => v.tema === tema);
+    if (resultados.length > 0) {
+        let novoIndice = Math.floor(Math.random() * resultados.length);
+        if (resultados.length > 1 && novoIndice === ultimoIndice) {
+            novoIndice = (novoIndice + 1) % resultados.length;
+        }
+        ultimoIndice = novoIndice;
+        exibirVersiculo(resultados[novoIndice]);
+        return resultados[novoIndice];
+    }
+    return null;
+}
+
+function carregarMensagemAleatoria() {
+    const aleatorio = VERSICULOS[Math.floor(Math.random() * VERSICULOS.length)];
+    exibirVersiculo(aleatorio);
+    return aleatorio;
+}
+
+// ========== RENDERIZAR TEMAS ==========
+function renderizarTemas() {
+    themesGrid.innerHTML = "";
+    TEMAS.forEach(tema => {
+        const btn = document.createElement("button");
+        btn.className = "theme-tag";
+        btn.innerText = tema;
+        btn.onclick = () => {
+            document.querySelectorAll(".theme-tag").forEach(t => t.classList.remove("active"));
+            btn.classList.add("active");
+            temaAtual = tema;
+            buscarPorTema(tema);
+        };
+        themesGrid.appendChild(btn);
+    });
+}
+
+// ========== COMPARTILHAMENTO ==========
+function getTextoCompartilhar() {
+    if (!versiculoAtual) return "Versos da Bíblia - Mensagens de fé";
+    return `"${versiculoAtual.texto}"\n— ${versiculoAtual.ref}\n\nCompartilhado via Versos da Bíblia 🌿\n✨ Diná Damasceno`;
+}
+
+function compartilharWhatsApp() {
+    const texto = encodeURIComponent(getTextoCompartilhar());
+    window.open(`https://wa.me/?text=${texto}`, '_blank');
+}
+
+function compartilharInstagram() {
+    const texto = encodeURIComponent(getTextoCompartilhar());
+    // Instagram Stories - copiar texto
+    navigator.clipboard.writeText(getTextoCompartilhar()).then(() => {
+        alert("📋 Texto copiado! Cole no Stories ou legenda do Instagram.");
+    });
+    window.open(`https://www.instagram.com/`, '_blank');
+}
+
+// ========== CARREGAR PREFERÊNCIAS ==========
+function carregarPreferencias() {
+    const corSalva = localStorage.getItem("corSalva");
+    if (corSalva) {
+        themeColorSelect.value = corSalva;
+        aplicarCor(corSalva);
+    } else {
+        aplicarCor("verde");
+    }
+    
+    const fonteSalva = localStorage.getItem("fonteSalva");
+    if (fonteSalva) {
+        fontSelect.value = fonteSalva;
+        aplicarFonte(fonteSalva);
+    } else {
+        aplicarFonte("padrao");
+    }
+    
+    const tamanhoSalvo = localStorage.getItem("tamanhoSalvo");
+    if (tamanhoSalvo) {
+        sizeSlider.value = tamanhoSalvo;
+    }
+    aplicarTamanho();
+    
+    // Mensagem inicial
+    carregarMensagemAleatoria();
+    renderizarTemas();
+}
+
+// ========== EVENTOS ==========
+// Personalização
+themeColorSelect.onchange = (e) => aplicarCor(e.target.value);
+fontSelect.onchange = (e) => aplicarFonte(e.target.value);
+sizeSlider.oninput = aplicarTamanho;
+
+// Abas
+tabBtns.forEach(btn => {
+    btn.onclick = () => {
+        const tabId = btn.getAttribute("data-tab");
+        tabBtns.forEach(b => b.classList.remove("active"));
+        tabPanes.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${tabId}`).classList.add("active");
+    };
+});
+
+// Pesquisa
+searchBtn.onclick = () => {
+    const palavra = searchInput.value.trim();
+    if (palavra) {
+        buscarPorPalavra(palavra);
+        searchInput.value = "";
+    } else {
+        alert("Digite uma palavra para buscar (ex: amor, paz, fé)");
+    }
+};
+
+newSearchBtn.onclick = () => {
+    searchInput.value = "";
+    carregarMensagemAleatoria();
+};
+
+newThemeMsgBtn.onclick = () => {
+    if (temaAtual) {
+        buscarPorTema(temaAtual);
+    } else {
+        carregarMensagemAleatoria();
+    }
+};
+
+// Compartilhar
+shareWhatsapp.onclick = compartilharWhatsApp;
+shareInstagram.onclick = compartilharInstagram;
+
+// Permitir nova pesquisa com Enter
+searchInput.onkeypress = (e) => {
+    if (e.key === "Enter") searchBtn.onclick();
+};
+
+// Inicializar
+carregarPreferencias();
+</script>
+</body>
+</html>
